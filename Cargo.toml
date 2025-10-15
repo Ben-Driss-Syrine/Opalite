@@ -1,0 +1,26 @@
+[package]
+name = "opalite-parser"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+memmap2 = "0.9"
+rayon = "1.10"
+num_cpus = "1.16"
+flate2 = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release.package."*"]
+opt-level = 3
+
+[build]
+rustflags = ["-C", "target-cpu=native"]
+
+[target.'cfg(target_arch = "x86_64")'.dependencies]
+# AVX2 automatically detected at runtime

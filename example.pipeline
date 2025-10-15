@@ -1,0 +1,20 @@
+pipeline:
+  name: "RNA-Seq Variant Calling"
+  stages:
+    - name: "quality_filter"
+      precision: binned4
+      memory: 2GB
+    - name: "alignment"
+      precision: fp32
+      memory: 8GB
+      kernel: "src/kernels/bwa_mem.rs"
+    - name: "variant_call"
+      precision: fp64
+      memory: 4GB
+      checkpoint: every_100k_reads
+resources:
+  max_memory: 16GB
+  target_throughput: "1TB/min"
+  hardware_hints:
+    - numa_nodes: 1
+    - hbm_available: false
